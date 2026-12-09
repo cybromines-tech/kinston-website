@@ -38,7 +38,7 @@ img[src="/images/products/reference/grade-100/sub-assembly-g100.webp"] {
   --t-4xl: 4.5rem;      /* 72 */
 
   --wrap: 1280px;
-  --gutter: 24px;
+  --gutter: clamp(16px, 4vw, 24px);
   --radius: 3px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --header-h: 72px;
@@ -94,7 +94,7 @@ h4 { font-size: var(--t-md); line-height: 1.2; }
 
 /* ---------- layout ---------- */
 .wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
-.section { padding-block: clamp(56px, 8vw, 112px); }
+.section { padding-block: clamp(44px, 8vw, 96px); }
 .section-tight { padding-block: clamp(40px, 5vw, 72px); }
 .bg-paper { background: var(--paper); }
 .bg-ink { background: var(--ink); color: var(--white); }

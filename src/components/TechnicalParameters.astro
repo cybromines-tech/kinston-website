@@ -7,6 +7,7 @@ const { tables, title } = Astro.props;
 {tables.map((table, index) => (
   <div class="parameter-block">
     <h3>{table.label ?? (index === 0 ? 'Parameters' : 'Spare parts')} <span>Dimensions in mm</span></h3>
+    <p class="table-hint" hidden>Scroll horizontally to see all columns</p>
     <div class="table-scroll" tabindex="0" role="region" aria-label={`${title} ${table.label ?? (index === 0 ? 'parameters' : 'spare parts')}`}>
       <table>
         <caption class="visually-hidden">{title} — {table.label ?? (index === 0 ? 'Parameters' : 'Spare parts')}</caption>
@@ -28,7 +29,25 @@ const { tables, title } = Astro.props;
     </div>
   </div>
 ))}
+<script>
+  const tables = document.querySelectorAll<HTMLElement>('.parameter-block');
+  if ('ResizeObserver' in window) {
+    tables.forEach((block) => {
+      const scroll = block.querySelector<HTMLElement>('.table-scroll');
+      const table = block.querySelector('table');
+      const hint = block.querySelector<HTMLElement>('.table-hint');
+      if (!scroll || !table || !hint) return;
+
+      const observer = new ResizeObserver(() => {
+        hint.hidden = scroll.scrollWidth <= scroll.clientWidth;
+      });
+      observer.observe(scroll);
+      observer.observe(table);
+    });
+  }
+</script>
 <style>
+  .table-hint { margin-bottom: 8px; font-size: var(--t-sm); color: var(--steel); }
   .parameter-block + .parameter-block { margin-top: 18px; }
   h3 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; font-size: 19px; }
   h3 span { font-family: var(--font-body); font-size: 11px; color: var(--steel); font-weight: 400; }

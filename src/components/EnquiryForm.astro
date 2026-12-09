@@ -215,6 +215,12 @@ const { product, compact = false, heading = 'Send an enquiry' } = Astro.props;
   .product-enquiry .btn { min-height: 40px; padding: 9px 16px; border-radius: 6px; font-size: 14px; gap: 24px; }
   .product-enquiry .btn :global(svg) { width: 16px; height: 16px; }
   @media (max-width: 1050px) { .enq.product-enquiry { grid-template-columns: 1fr; } .product-enquiry .form-intro { padding: 20px; } .product-reference { margin-block: 14px; padding-block: 12px; } .product-enquiry .form-fields { padding: 20px; } }
-  @media (max-width: 560px) { .product-enquiry .row { grid-template-columns: 1fr; } .product-enquiry input[type='text']:not(.visually-hidden), .product-enquiry input[type='email'], .product-enquiry input[type='tel'], .product-enquiry select, .product-enquiry textarea { font-size: 16px; } }
-  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } .enq { padding: 20px; } }
+  @media (max-width: 560px) {
+    .row, .product-enquiry .row { grid-template-columns: minmax(0, 1fr); }
+    .enq, .product-enquiry .form-intro, .product-enquiry .form-fields { padding: clamp(14px, 4vw, 20px); }
+    .enq input[type='text']:not(.visually-hidden), .enq input[type='email'], .enq input[type='tel'], .enq select, .enq textarea { font-size: 16px; }
+    .enq .btn, .country-toggle { min-height: 44px; }
+    .enq .btn { width: 100%; justify-content: center; }
+    .product-enquiry .consent { font-size: var(--t-xs); }
+  }
 </style>
